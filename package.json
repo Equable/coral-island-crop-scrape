@@ -21,6 +21,7 @@
     "globals": "^15.9.0",
     "jsdom": "^24.1.1",
     "prettier": "^3.3.3",
+    "tsdown": "0.23.13",
     "tsx": "^4.19.2",
     "typescript": "^5.5.4",
     "typescript-eslint": "^8.0.1"
@@ -29,7 +30,7 @@
     "generate-crops": "tsx src/utils/runScrape.ts",
     "format": "prettier --write 'src/**/*.{ts,js,json,md}'",
     "lint": "eslint 'src/**/*.{ts,js}'",
-    "build": "rm -rf ./dist && npx tsc"
+    "build": "tsc --noEmit && tsdown"
   },
   "keywords": [
     "coral island",

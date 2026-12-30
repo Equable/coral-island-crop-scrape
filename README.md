@@ -398,3 +398,38 @@ EnumGrades {
 
 1. Install [tsx](https://www.npmjs.com/package/tsx)
 2. Run `yarn generate-crops` to proudce updated crops file
+
+### Publishing
+
+You need Node 22.18+ or 24.11+, [Yarn 1](https://classic.yarnpkg.com), and an
+npm account with publish access (`npm login`).
+
+1. Install dependencies, then lint and build:
+
+   ```bash
+   yarn install
+   yarn lint
+   yarn build
+   ```
+
+   `yarn build` type checks with `tsc`, then bundles `src/index.ts` into `dist/`
+   with [tsdown](https://github.com/rolldown/tsdown) (see `tsdown.config.ts`).
+
+2. Commit your changes. The next step needs a clean working tree.
+3. Bump the version, using the [Versioning](#versioning) rules to choose
+   `patch`, `minor` or `major`. This creates a commit and a git tag for you:
+
+   ```bash
+   npm version patch
+   ```
+
+4. Publish, then push the commit and tag:
+
+   ```bash
+   npm publish
+   git push --follow-tags
+   ```
+
+Always publish the output of `yarn build`, not plain `tsc` output. Imports in
+`src` have no file extensions, which Node can't load directly. Bundling removes
+those imports.
